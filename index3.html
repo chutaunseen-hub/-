@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Center ♥ Tangkwa Story</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;600&family=Sriracha&display=swap');
+
+        :root {
+            --pink-primary: #ffb6c1;
+            --pink-light: #fff0f5;
+            --pink-dark: #ff69b4;
+            --duck-yellow: #ffd700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--pink-light);
+            font-family: 'Mitr', sans-serif;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            background-image: radial-gradient(#ffc0cb 15%, transparent 16%);
+            background-size: 30px 30px;
+        }
+
+        /* ของตกแต่งลอยไปมาบนพื้นหลัง (เปลี่ยนเป็นสีชมพูและขยับได้) */
+        .deco-item {
+            position: fixed;
+            font-size: 3rem;
+            z-index: 10;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 6px rgba(255, 105, 180, 0.3));
+            animation: floatAround 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatAround {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-25px) rotate(15deg) scale(1.1); }
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,240,245,0) 100%);
+        }
+
+        header h1 {
+            font-family: 'Sriracha', cursive;
+            color: var(--pink-dark);
+            font-size: 3rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #6a6a6a;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .love-story {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.4);
+            text-align: center;
+            margin-bottom: 25px;
+            border: 3px dashed var(--pink-primary);
+            position: relative;
+        }
+
+        .love-story p {
+            font-family: 'Sriracha', cursive;
+            font-size: 1.35rem;
+            line-height: 1.8;
+            color: #5c5c5c;
+        }
+
+        /* โซนปุ่มกด Interactive */
+        .button-zone {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .heart-btn {
+            background: white;
+            border: 2px solid var(--pink-primary);
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            font-family: 'Mitr', sans-serif;
+            color: #4a4a4a;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .heart-btn:hover {
+            transform: translateY(-3px);
+            background: var(--pink-primary);
+            color: white;
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .heart-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* สไตล์สำหรับตัวเอฟเฟกต์ที่พุ่งขึ้นมาตอนกดปุ่ม */
+        .pop-effect {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 2rem;
+            animation: flyUp 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes flyUp {
+            0% {
+                transform: translate(-50%, -50%) translateY(0) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) translateY(-300px) scale(1.5) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* แกลเลอรี่รูปภาพ */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 40px 0;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px;
+            padding-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            transform: rotate(-1deg);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid:hover {
+            transform: scale(1.03) rotate(0deg);
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.2);
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 2px;
+            border: 1px solid #eee;
+        }
+
+        .polaroid .caption {
+            text-align: center;
+            font-family: 'Sriracha', cursive;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            color: #4a4a4a;
+        }
+
+        /* เปลี่ยนสติกเกอร์แปะรูปภาพเป็นโทนชมพูหวานๆ */
+        .sticker-duck {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 2.5rem;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 5;
+            animation: floatAround 4s ease-in-out infinite;
+        }
+
+        .sticker-nut {
+            position: absolute;
+            bottom: 45px;
+            left: -15px;
+            font-size: 2.2rem;
+            filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.1));
+            transform: rotate(-20deg);
+            z-index: 5;
+            animation: floatAround 5s ease-in-out infinite;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--pink-dark);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.2rem; }
+            .love-story p { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="deco-item" style="top: 15%; left: 5%; animation-delay: 0s; color: #ff85a2;">🦆</div>
+    <div class="deco-item" style="top: 40%; right: 8%; animation-delay: 1s; color: #ffb6c1;">🥜</div>
+    <div class="deco-item" style="bottom: 20%; left: 7%; animation-delay: 2s; color: #ffb6c1;">🥜</div>
+    <div class="deco-item" style="top: 70%; right: 5%; animation-delay: 1.5s; color: #ff85a2;">🦆</div>
+
+    <header>
+        <h1>Center & Tangkwa</h1>
+        <p>บันทึกเรื่องราวความรักหวานๆ ของเซนเตอร์และแตงกวา 💖</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="love-story">
+            <span style="font-size: 3rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));">💗🦆🥜💗</span>
+            <p>
+                ความรักของ <strong>"เซนเตอร์"</strong> และ <strong>"แตงกวา"</strong> 
+                เริ่มต้นจากความเป็นเพื่อนร่วมชั้นที่เต็มไปด้วยรอยยิ้มและเสียงหัวเราะ 
+                ไม่ว่าจะตอนนั่งเรียน นั่งติว หรือทำกิจกรรมด้วยกัน สายตาของเซนเตอร์มักจะมีแตงกวาอยู่ในนั้นเสมอ 
+                ความขี้เล่นของเซนเตอร์ บวกกับความน่ารักสดใสของแตงกวา 
+                ทำให้ทุกๆ วันในโรงเรียนกลายเป็นสีชมพูหวานฉ่ำเหมือนบุฟเฟต์ขนมหวาน! 
+                หยอกล้อกันบ้าง แกล้งกันบ้าง แต่อ้อมกอดและความใส่ใจที่มีให้กันนั้น... แสนจะอบอุ่นที่สุดเลยยยย~💘
+            </p>
+
+            <div class="button-zone">
+                <button class="heart-btn" onclick="createEffect(event, '💖')">กดเติมหัวใจ 💖</button>
+                <button class="heart-btn" onclick="createEffect(event, '🦆')">ส่งเป็ดชมพู 🦆</button>
+                <button class="heart-btn" onclick="createEffect(event, '🥜')">แจกถั่วชมพู 🥜</button>
+            </div>
+        </div>
+
+        <div class="gallery">
+            
+            <div class="polaroid">
+                <div class="sticker-duck" style="color: #ff85a2;">🦆</div>
+                <img src="https://lh3.googleusercontent.com/d/1RKtrU1jMIm_5SGVMSaSTynHh8SDodgLM" alt="เซนเตอร์และแตงกวาดูแท็บเล็ตด้วยกัน">
+                <div class="caption">แอบมองเธออยู่นะจ๊ะ 👀✨</div>
+            </div>
+
+            <div class="polaroid">
+                <div class="sticker-nut" style="color: #ffb6c1;">🥜</div>
+                <img src="https://lh3.googleusercontent.com/d/1YXuVRi-uF0Z6BoXb6QEYqOsqYWz4eD5p" alt="แตงกวาพูดไมค์">
+                <div class="caption">คนเก่งของเซนเตอร์ พูดอะไรก็น่าฟัง 🎤💖</div>
+            </div>
+
+            <div class="polaroid">
+                <div class="sticker-duck" style="color: #ff85a2;">🦆</div>
+                <img src="https://lh3.googleusercontent.com/d/1bZx5Wsi1LM_VYkladtP8CdBZsta_PMds" alt="เซนเตอร์กอดแตงกวา">
+                <div class="caption">กอดแน่นๆ แบบนี้ ไม่ยอมปล่อยหรอกนะ! 🥰</div>
+            </div>
+
+            <div class="polaroid">
+                <div class="sticker-nut" style="color: #ffb6c1;">🥜</div>
+                <img src="https://lh3.googleusercontent.com/d/1eqEA0b7_zkCbBO99zQBi5-K7mxn6UT0q" alt="เซนเตอร์แกล้งแตงกวา">
+                <div class="caption">งื้อออ โดนเซนเตอร์ล็อกคอซะแล้ว 🤪💕</div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with 💖 For Center & Tangkwa Forever | <span style="color: #ff85a2;">🦆</span> <span style="color: #ffb6c1;">🥜</span></p>
+    </footer>
+
+    <script>
+        function createEffect(event, emoji) {
+            // จำนวนไอคอนที่จะให้พุ่งออกมาต่อการกด 1 ครั้ง
+            const count = 6; 
+            
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'pop-effect';
+                el.innerText = emoji;
+                
+                // สุ่มตำแหน่งกระจายตัวเล็กน้อยรอบๆ ปุ่มที่กด
+                const randomX = event.clientX + (Math.random() * 60 - 30);
+                const randomY = event.clientY + (Math.random() * 20 - 10);
+                
+                el.style.left = randomX + 'px';
+                el.style.top = randomY + 'px';
+                
+                // ใส่สุ่มมุมการหมุนของไอคอนตอนลอยขึ้น
+                const randomRot = (Math.random() * 360 - 180) + 'deg';
+                el.style.setProperty('--rot', randomRot);
+                
+                // สุ่มดีเลย์เล็กน้อยเพื่อให้พุ่งออกแบบเป็นธรรมชาติ
+                el.style.animationDelay = (Math.random() * 0.2) + 's';
+                
+                // สำหรับเป็ดและถั่ว ปรับให้เป็นโทนสีชมพูเข้ากับธีมเว็บ
+                if (emoji === '🦆') el.style.color = '#ff85a2';
+                if (emoji === '🥜') el.style.color = '#ffb6c1';
+                
+                document.body.appendChild(el);
+                
+                // ลบ Element ออกจากหน้าจอเมื่อเล่นแอนิเมชันเสร็จสิ้น
+                setTimeout(() => {
+                    el.remove();
+                }, 1500);
+            }
+        }
+    </script>
+
+</body>
+</html>border-color: #ff9ec1;
+}
